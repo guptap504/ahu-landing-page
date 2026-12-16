@@ -1,6 +1,10 @@
 ---
 title: "EC vs AC Fans for AHUs: An Indian Buyer's Guide"
+seoTitle: "EC vs AC Fans & VFDs for AHUs in India"
 description: Belt-driven AC blowers, AC motors with a VFD, or EC plug fans? How each one wastes or saves energy in an Indian air handling unit, what each costs to run at ₹10 per unit, and when each one makes sense.
+metaDescription: "Compare belt-driven AC blowers, VFD induction motors and IE5-equivalent EC plug fans for Indian AHUs: efficiency losses, ₹10/kWh running costs and selection."
+image: "/products/ec-fan.webp"
+imageAlt: "Garvata backward-curved EC plug fan"
 date: 2026-10-15
 category: EC fans
 author: Garvata Labs
@@ -18,6 +22,8 @@ Most air handling units in Indian offices, IT parks, hospitals and factories wer
 **2. Direct-drive AC fan with a VFD.** A plug fan sits directly on the shaft of an induction motor, and a separate variable frequency drive (VFD) controls its speed. The belt is gone, but the motor and the drive are still two components with their own losses, wiring and settings.
 
 **3. EC plug fan.** A backward-curved plug impeller is mounted directly on an EC motor: a permanent-magnet motor with the drive electronics built in. Speed control from 0 to 100% is part of the fan, and the fan can report its speed, power and faults to a BMS or controller.
+
+![Garvata backward-curved EC plug fan](/products/ec-fan.webp)
 
 ## Where each one loses energy
 
@@ -70,6 +76,8 @@ An IT park with 40 such AHUs spends about ₹2.1 crore a year on AHU fans alone.
 2. **Fit.** Plug fans need clear space around the inlet. Check that the fan section can take the new fan, or that an array of smaller fans fits better.
 3. **Supply and harmonics.** Ask for IEEE 519 compliance or built-in power-factor correction, especially when many fans share one feeder.
 4. **Control.** Decide what will set the fan speed: the BMS, a dedicated controller or AI control. Without it, an EC fan installed at a fixed speed only gives you the efficiency savings, not the cube-law savings.
+
+*Garvata EC fans and GarvataAI AHU Control are available now. [Estimate your AHU savings in our ROI calculator](/calculate), [explore the fan specifications](/products#ec-fans), or [talk to our engineering team](/contact).*
 
 ## Sources
 

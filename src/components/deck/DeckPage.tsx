@@ -48,19 +48,6 @@ async function fetchDeck(source: string, passcode: string): Promise<DeckContent 
   return response.json();
 }
 
-// Keeps search engines away while this page is open; the server also sends
-// X-Robots-Tag for the deck routes (netlify.toml).
-function useNoIndex() {
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="robots"]');
-    const previous = meta?.getAttribute("content");
-    meta?.setAttribute("content", "noindex, nofollow");
-    return () => {
-      if (previous) meta?.setAttribute("content", previous);
-    };
-  }, []);
-}
-
 // Each slide prints as one 1280×720 page, so "Save as PDF" gives the deck.
 function usePrintPageSize() {
   useEffect(() => {
@@ -426,8 +413,10 @@ function toggleFullscreen() {
 }
 
 const DeckPage = ({ source, path, name, description }: DeckPageProps) => {
-  usePageMeta(name, description, path);
-  useNoIndex();
+  usePageMeta(name, description, path, {
+    robots: "noindex, nofollow",
+    canonical: false,
+  });
   usePrintPageSize();
   const [deck, setDeck] = useState<DeckContent | null>(null);
   const [checking, setChecking] = useState(() => Boolean(readStored(source)));

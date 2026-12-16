@@ -9,20 +9,8 @@ import {
 import SiteLayout from "./components/site/SiteLayout";
 import Index from "./pages/Index";
 import { afterInteraction } from "./lib/afterInteraction";
+import { deckLoaders, routeLoaders } from "./lib/routeLoaders";
 
-// Secondary routes are split out so the landing page loads only its own code,
-// then prefetched (see usePrefetchRoutes) so later navigation is instant.
-const routeLoaders = {
-  solutions: () => import("./pages/Solutions"),
-  products: () => import("./pages/Products"),
-  calculate: () => import("./pages/Calculate"),
-  demo: () => import("./pages/Demo"),
-  blog: () => import("./pages/Blog"),
-  blogPost: () => import("./pages/BlogPost"),
-  contact: () => import("./pages/Contact"),
-  privacy: () => import("./pages/Privacy"),
-  notFound: () => import("./pages/NotFound"),
-};
 const Solutions = lazy(routeLoaders.solutions);
 const Products = lazy(routeLoaders.products);
 const Calculate = lazy(routeLoaders.calculate);
@@ -33,8 +21,8 @@ const Contact = lazy(routeLoaders.contact);
 const Privacy = lazy(routeLoaders.privacy);
 const NotFound = lazy(routeLoaders.notFound);
 // Unlisted and full screen: outside the site layout and never prefetched.
-const InvestorDeck = lazy(() => import("./pages/InvestorDeck"));
-const ProductDeckDc = lazy(() => import("./pages/ProductDeckDc"));
+const InvestorDeck = lazy(deckLoaders.investors);
+const ProductDeckDc = lazy(deckLoaders.productDeckDc);
 
 // Prefetch on the visitor's first interaction rather than during the initial
 // load, so the landing page's own code and images get the network first.
@@ -82,49 +70,45 @@ const App = () => {
   usePrefetchRoutes();
 
   return (
-    <>
-      {/* v7_startTransition keeps the current page on screen while the next
-          one loads, instead of flashing the Suspense fallback. */}
-      <BrowserRouter
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ScrollManager />
-        <Routes>
+    <BrowserRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <ScrollManager />
+      <Routes>
+        <Route
+          path="investors"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-navy" />}>
+              <InvestorDeck />
+            </Suspense>
+          }
+        />
+        <Route
+          path="product-deck-dc"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-navy" />}>
+              <ProductDeckDc />
+            </Suspense>
+          }
+        />
+        <Route element={<SiteLayout />}>
+          <Route index element={<Index />} />
           <Route
-            path="investors"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-navy" />}>
-                <InvestorDeck />
-              </Suspense>
-            }
+            path="solutions"
+            element={<Navigate to="/solutions/data-centers" replace />}
           />
-          <Route
-            path="product-deck-dc"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-navy" />}>
-                <ProductDeckDc />
-              </Suspense>
-            }
-          />
-          <Route element={<SiteLayout />}>
-            <Route index element={<Index />} />
-            <Route
-              path="solutions"
-              element={<Navigate to="/solutions/data-centers" replace />}
-            />
-            <Route path="solutions/:industry" element={<Solutions />} />
-            <Route path="products" element={<Products />} />
-            <Route path="calculate" element={<Calculate />} />
-            <Route path="demo" element={<Demo />} />
-            <Route path="blog" element={<Blog />} />
-            <Route path="blog/:slug" element={<BlogPost />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="privacy" element={<Privacy />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </>
+          <Route path="solutions/:industry" element={<Solutions />} />
+          <Route path="products" element={<Products />} />
+          <Route path="calculate" element={<Calculate />} />
+          <Route path="demo" element={<Demo />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="blog/:slug" element={<BlogPost />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 };
 

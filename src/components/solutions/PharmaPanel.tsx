@@ -1,10 +1,10 @@
 import { PillLink } from "@/components/site/ui";
-import { PanelIntro, PanelProducts, PanelSection } from "./Panel";
+import { PanelGuides, PanelIntro, PanelProducts, PanelSection } from "./Panel";
 
 const challenges = [
   {
     title: "Pressure has to hold",
-    text: "Labs and clean rooms rely on pressure differentials — negative pressure for containment — that must hold as doors open and filters load.",
+    text: "Labs and clean rooms rely on pressure differentials, including negative pressure for containment, that must hold as doors open and filters load.",
   },
   {
     title: "Around-the-clock operation",
@@ -16,7 +16,7 @@ const challenges = [
   },
   {
     title: "Margin costs energy",
-    text: "Fixed-speed and rule-based drives run with extra headroom to stay safe — all day, every day.",
+    text: "Fixed-speed and rule-based drives run with extra headroom to stay safe, all day, every day.",
   },
 ];
 
@@ -29,7 +29,7 @@ const approach = [
   {
     num: "02",
     title: "Responds as conditions change",
-    text: "Fan speed follows live temperature, humidity and duct pressure instead of a fixed rule table — compensating as filters load.",
+    text: "Fan speed follows live temperature, humidity and duct pressure instead of a fixed rule table, compensating automatically as filters load.",
   },
   {
     num: "03",
@@ -49,11 +49,12 @@ export default function PharmaPanel() {
       <PanelIntro
         title="AI native cooling"
         accent="for clean rooms and labs"
-        description="Pharma clean rooms and labs depend on AHUs that run around the clock and hold strict pressure differentials. Garvata keeps fans responding to real conditions — including room pressure — inside the limits you set, and trims the energy that fixed-speed fans waste."
+        description="Pharma clean rooms and labs depend on AHUs that run around the clock and hold strict pressure differentials. Garvata keeps fans responding to real conditions, including room pressure, inside the limits you set, trimming the energy that fixed-speed fans waste."
         status="available"
         actions={
           <PillLink
-            to="/contact?from=pharma"
+            to="/contact"
+            state={{ from: "pharma" }}
           >
             Talk to us
           </PillLink>
@@ -111,19 +112,19 @@ export default function PharmaPanel() {
                 {item.num}
               </span>
               <div>
-                <h4 className="font-serif text-xl font-semibold text-gray-900">
+                <h3 className="font-serif text-xl font-semibold text-gray-900">
                   {item.title}
-                </h4>
+                </h3>
                 <p className="mt-2 leading-relaxed text-gray-600">{item.text}</p>
               </div>
             </li>
           ))}
         </ol>
         <div className="mt-10 grid gap-6 rounded-[1.5rem] bg-navy p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
-          <h4 className="font-serif text-3xl font-semibold leading-tight tracking-tight">
+          <h3 className="font-serif text-3xl font-semibold leading-tight tracking-tight">
             <span className="block text-white">Built to work with</span>
             <span className="block text-cyan-400">your quality system</span>
-          </h4>
+          </h3>
           <p className="leading-relaxed text-slate-300 sm:text-lg">
             Garvata only changes what you allow it to change. Before go-live,
             we work with your engineering and QA teams to agree the airflow and
@@ -134,6 +135,30 @@ export default function PharmaPanel() {
       </PanelSection>
 
       <PanelProducts industry="pharma" ids={["ahu-control", "ec-fans"]} />
+
+      <PanelGuides
+        industry="pharma"
+        guides={[
+          {
+            slug: "pharma-ahu-energy-saving-india",
+            title: "Pharma AHU Energy in India: How to Save Power Without Risking GMP",
+            summary:
+              "Schedule M HVAC context, zero-GMP-risk fan savings, constant-airflow filter loading control and change-control planning.",
+          },
+          {
+            slug: "ec-fan-retrofit-ahu-india",
+            title: "EC Fan Retrofit for AHUs in India: Cost, Savings and Payback",
+            summary:
+              "Worked retrofit economics for 24x7 plant AHUs at ₹10 per unit and how static pressure affects payback.",
+          },
+          {
+            slug: "garvata-ec-fans-vs-global-brands",
+            title: "Garvata EC Fans vs Global EC Fan Brands: What Indian Buyers Should Compare",
+            summary:
+              "Comparing duty-point efficiency, 60 °C / IP55 ratings, Modbus telemetry and local support in India.",
+          },
+        ]}
+      />
     </>
   );
 }

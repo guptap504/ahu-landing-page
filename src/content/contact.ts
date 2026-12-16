@@ -1,6 +1,6 @@
-// Contact page copy per entry point. Links to /contact carry `?from=<context>`
-// so the page can match where the visitor came from, and the enquiry email
-// is tagged with the same value.
+// Contact page copy per entry point. Internal links pass router state
+// (`state={{ from: context }}`) so crawlers only see clean `/contact` URLs,
+// while `/contact?from=<context>` continues to work for external links.
 
 export type ContactContext =
   | "data-centers"
@@ -16,7 +16,7 @@ export const defaultContactCopy: ContactCopy = {
   title: "Talk to us about",
   accent: "your site",
   description:
-    "Tell us what you're cooling — a data hall, an IT park or a production floor — and we'll show you what Garvata would change and what it would save.",
+    "Tell us what you're cooling (a data hall, an IT park or a production floor) and we'll show you what Garvata would change and what it would save.",
 };
 
 export const contactCopy: Record<ContactContext, ContactCopy> = {
@@ -24,7 +24,7 @@ export const contactCopy: Record<ContactContext, ContactCopy> = {
     title: "Join the",
     accent: "Cooling OS pilot",
     description:
-      "We're taking on a small number of pilot sites ahead of general availability. Tell us about your site — IT load, cooling units, BMS and DCIM — and we'll follow up.",
+      "We're taking on a small number of pilot sites ahead of general availability. Tell us about your site, including IT load, cooling units, BMS and DCIM, and we'll follow up.",
   },
   commercial: {
     title: "Ready to reduce",
@@ -36,13 +36,13 @@ export const contactCopy: Record<ContactContext, ContactCopy> = {
     title: "Talk to us about",
     accent: "your production site",
     description:
-      "Tell us about your clean rooms, labs and the AHUs that serve them — the pressure, temperature and humidity they need to hold. We'll show you where Garvata can save energy without touching what has to stay fixed.",
+      "Tell us about your clean rooms, labs and the AHUs that serve them, along with the pressure, temperature and humidity they need to hold. We'll show you where Garvata can save energy without touching what has to stay fixed.",
   },
   products: {
     title: "Find the right",
     accent: "products for your site",
     description:
-      "Tell us what you're cooling and we'll recommend the right mix of software and equipment — and show you what it would save.",
+      "Tell us what you're cooling and we'll recommend the right mix of software and equipment, along with what it would save.",
   },
   calculate: {
     title: "Turn the estimate",
@@ -58,17 +58,17 @@ export const contactCopy: Record<ContactContext, ContactCopy> = {
   },
 };
 
-export const isContactContext = (value: string | null): value is ContactContext =>
+export const isContactContext = (value: string | null | undefined): value is ContactContext =>
   !!value && value in contactCopy;
 
 // Which contact context a page belongs to, if any.
 export function contextForPath(pathname: string): ContactContext | undefined {
   const [section, sub] = pathname.split("/").filter(Boolean);
-  if (section === "solutions" && isContactContext(sub ?? null)) return sub as ContactContext;
-  if (isContactContext(section ?? null)) return section as ContactContext;
+  if (section === "solutions" && isContactContext(sub)) return sub;
+  if (isContactContext(section)) return section;
   return undefined;
 }
 
-export function contactHref(context?: ContactContext) {
-  return context ? `/contact?from=${context}` : "/contact";
+export function contactState(context?: ContactContext) {
+  return context ? { from: context } : undefined;
 }

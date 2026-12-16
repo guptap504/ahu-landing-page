@@ -1,9 +1,10 @@
 import posts from "virtual:blog-posts";
 
 // Blog posts are Markdown files in src/content/blog/, parsed at build time by
-// the blog plugin in vite.config.ts. The file name is the URL slug
-// (/blog/<slug>). Front matter: title, description, date (YYYY-MM-DD),
-// optional updated, category, author, keywords [a, b] and draft: true.
+// vite.config.ts. The file name is the URL slug (/blog/<slug>). Front matter:
+// title, optional seoTitle, description, optional metaDescription, optional
+// image and imageAlt, date (YYYY-MM-DD), optional updated, category, author,
+// keywords [a, b] and draft: true.
 export { posts };
 
 export const findPost = (slug: string | undefined) =>

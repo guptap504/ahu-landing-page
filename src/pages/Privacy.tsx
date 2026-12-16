@@ -3,7 +3,7 @@ import { usePageMeta } from "@/lib/usePageMeta";
 const Privacy = () => {
   usePageMeta(
     "Privacy Policy",
-    "Garvata Labs privacy policy. Learn how we collect, use, and protect your data.",
+    "Read the Garvata Labs privacy policy to learn how we handle contact enquiries, meeting bookings and technical data at garvata.com.",
     "/privacy",
   );
 
@@ -22,10 +22,10 @@ const Privacy = () => {
               Overview
             </h2>
             <p>
-              GarvataAI ("we", "us", "our") operates the website at garvata.com.
-              This policy describes what information we collect, how we use it,
-              and the choices you have. We are committed to protecting the
-              privacy of our visitors and customers.
+              Garvata Labs ("we", "us", "our") operates the website at
+              garvata.com. This policy describes what information we collect,
+              how we use it, and the choices you have. We are committed to
+              protecting the privacy of our visitors and customers.
             </p>
           </section>
 
@@ -196,7 +196,7 @@ const Privacy = () => {
             </h2>
             <p>
               If you have questions about this privacy policy or how we handle
-              your data, contact us at{" "}
+              your data, contact Garvata Labs (Delhi, India) at{" "}
               <a
                 href="mailto:hello@garvata.com"
                 className="text-cyan-700 hover:text-cyan-900 underline"

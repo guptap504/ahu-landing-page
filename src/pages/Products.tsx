@@ -3,9 +3,10 @@ import ProductRow from "@/components/site/ProductRow";
 import { Container, PillLink, SectionHeading } from "@/components/site/ui";
 import { CoolingOsMark, ProductImage } from "@/components/site/visuals";
 import { fanDocuments, products, type ProductId } from "@/content/catalog";
-import { usePageMeta } from "@/lib/usePageMeta";
-import { CheckCircle2, FileDown } from "lucide-react";
+import { breadcrumbJsonLd, usePageMeta } from "@/lib/usePageMeta";
+import { ArrowRight, CheckCircle2, FileDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 const fanImages = [
   "/fans/garvata-fan-01.webp",
@@ -34,7 +35,7 @@ const capabilities = [
   },
   {
     title: "Built-in monitoring",
-    text: "Each fan reports speed, temperature, power draw and vibration — no external sensors needed.",
+    text: "Each fan reports speed, temperature, power draw and vibration, with no external sensors needed.",
     points: [
       "Live performance data",
       "Early fault detection",
@@ -66,7 +67,7 @@ const capabilities = [
   },
   {
     title: "Variable speed",
-    text: "Fan speed adjusts continuously to match actual demand — no fixed-speed waste.",
+    text: "Fan speed adjusts continuously to match actual demand, avoiding fixed-speed waste.",
     points: [
       "0–100% speed range",
       "Demand-matched output",
@@ -85,7 +86,7 @@ const rows: {
   {
     id: "cooling-os",
     description:
-      "A control layer that sits above your BMS. It forecasts thermal risk with a digital twin, coordinates every cooling unit as one system, and adjusts fans, valves and capacity — with a safety checker validating every change before it reaches equipment.",
+      "A control layer that sits above your BMS. It forecasts thermal risk with a digital twin, coordinates every cooling unit as one system, and adjusts fans, valves and capacity, with a safety checker validating every change before it reaches equipment.",
     points: [
       "Digital twin anticipates thermal conditions",
       "HVAC agent decides and executes through your BMS",
@@ -127,32 +128,43 @@ const rows: {
       "Direct-drive EC fans that deliver more airflow per watt than belt-driven AC motors. Each fan reports its speed, temperature, power draw and vibration, so problems show up before they cause downtime.",
     points: [
       "IE5-equivalent EC motors",
-      "Drop-in replacement — no rewiring",
+      "Drop-in replacement with no rewiring",
       "Modbus and BACnet ready",
     ],
     actions: (
-      <PillLink variant="outline" href="#ec-fan-details">
-        Specs and configurations
-      </PillLink>
+      <>
+        <PillLink variant="outline" href="#ec-fan-details">
+          Specs and configurations
+        </PillLink>
+        <PillLink variant="outline" to="/calculate">
+          Calculate EC fan ROI
+        </PillLink>
+      </>
     ),
   },
   {
     id: "ec-motor",
     description:
-      "Our own EC motor, engineered in India to bring down cost and lead time for EC fans — today largely dependent on imported components.",
+      "Our own EC motor, engineered in India to bring down cost and lead time for EC fans that are today largely dependent on imported components.",
   },
   {
     id: "precision-cooling",
     description:
-      "On our roadmap: complete Garvata precision cooling units with EC fan arrays and intelligent controls, built for Cooling OS from the start — including CDUs for liquid cooling.",
+      "On our roadmap: complete Garvata precision cooling units with EC fan arrays and intelligent controls, built for Cooling OS from the start, including CDUs for liquid cooling.",
   },
 ];
 
 const Products = () => {
   usePageMeta(
-    "Products",
-    "Garvata Cooling OS, GarvataAI AHU control with edge controllers, and high-efficiency EC fans — software and hardware for AI native cooling.",
+    "Cooling OS, AHU Edge Control & EC Fans",
+    "Explore Garvata Cooling OS, GarvataAI AHU control with local edge controllers, and IE5-equivalent EC plug fans for data centers, IT parks and pharma.",
     "/products",
+    {
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Products", path: "/products" },
+      ]),
+    },
   );
 
   const [isMobile, setIsMobile] = useState(false);
@@ -210,6 +222,48 @@ const Products = () => {
               />
             );
           })}
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                slug: "garvata-ec-fans-vs-global-brands",
+                title: "Garvata EC Fans vs Global EC Fan Brands",
+                summary:
+                  "How to evaluate duty-point power, Indian ambient ratings, telemetry and local support.",
+              },
+              {
+                slug: "ec-vs-ac-fans-ahu-india",
+                title: "EC vs AC Fans for AHUs: An Indian Buyer's Guide",
+                summary:
+                  "Lifecycle cost comparison of belt-driven blowers, VFD induction motors and EC plug fans.",
+              },
+              {
+                slug: "india-fan-motor-efficiency-rules",
+                title: "IE2 to IE5 and ECBC: India's Fan & Motor Efficiency Rules",
+                summary:
+                  "What IS 12615 and ECBC require, why EC motors are IE5-equivalent, and how to specify.",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.slug}
+                to={`/blog/${guide.slug}`}
+                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-400"
+              >
+                <h3 className="font-serif text-lg font-semibold text-gray-900 group-hover:text-primary">
+                  {guide.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
+                  {guide.summary}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  Read guide
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
 
@@ -286,6 +340,48 @@ const Products = () => {
                   ))}
                 </ul>
               </div>
+            ))}
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                slug: "garvata-ec-fans-vs-global-brands",
+                title: "Garvata EC Fans vs Global EC Fan Brands",
+                summary:
+                  "How to evaluate duty-point power, Indian ambient ratings, telemetry and local support.",
+              },
+              {
+                slug: "ec-vs-ac-fans-ahu-india",
+                title: "EC vs AC Fans for AHUs: An Indian Buyer's Guide",
+                summary:
+                  "Lifecycle cost comparison of belt-driven blowers, VFD induction motors and EC plug fans.",
+              },
+              {
+                slug: "india-fan-motor-efficiency-rules",
+                title: "IE2 to IE5 and ECBC: India's Fan & Motor Efficiency Rules",
+                summary:
+                  "What IS 12615 and ECBC require, why EC motors are IE5-equivalent, and how to specify.",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.slug}
+                to={`/blog/${guide.slug}`}
+                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-400"
+              >
+                <h3 className="font-serif text-lg font-semibold text-gray-900 group-hover:text-primary">
+                  {guide.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
+                  {guide.summary}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  Read guide
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
             ))}
           </div>
         </Container>

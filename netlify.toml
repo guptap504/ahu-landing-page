@@ -2,17 +2,8 @@
   publish = "dist"
   command = "pnpm build"
 
-[build.processing]
-  skip_processing = false
-
 [build.processing.html]
-  pretty_urls = true
-
-# Enable Netlify's prerendering for search engine bots
-# This renders the SPA in a headless browser for crawlers,
-# so they see fully rendered HTML instead of an empty #root div
-[build.processing.prerender]
-  enable = true
+  pretty_urls = false
 
 # Cache hashed assets indefinitely (Vite fingerprints these)
 [[headers]]
@@ -42,6 +33,16 @@
     Cache-Control = "public, max-age=604800"
 
 [[headers]]
+  for = "*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "*.woff2"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
@@ -67,15 +68,24 @@
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
 
-# Agent discovery files (/.well-known/ard.json and the like) that we don't
-# publish must be a real 404, not the SPA page with a 200.
+# Redirect bare /solutions to the primary industry tab at the CDN edge.
 [[redirects]]
-  from = "/.well-known/*"
-  to = "/index.html"
-  status = 404
+  from = "/solutions"
+  to = "/solutions/data-centers"
+  status = 301
 
-# SPA routing — serve index.html for all routes
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/documents/Garvata%20AI%20EC%20Fan%20Configuration_7.5K.pdf"
+  to = "/documents/garvata-ec-fan-configuration-7-5k.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/documents/Garvata%20AI%20EC%20Fan%20Configuration_10K.pdf"
+  to = "/documents/garvata-ec-fan-configuration-10k.pdf"
+  status = 301
+  force = true
+
+# Every valid route is prerendered at build time (dist/*.html, dist/blog/*.html,
+# dist/solutions/*.html), and dist/404.html handles unknown paths with a real
+# HTTP 404 status code so nonexistent URLs and missing assets never return 200.

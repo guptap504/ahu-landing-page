@@ -1,6 +1,10 @@
 ---
 title: "Garvata EC Fans vs Global EC Fan Brands: What Indian Buyers Should Compare"
+seoTitle: "Comparing EC Fan Suppliers for Indian AHUs"
 description: Every good EC plug fan uses the same core technology, so the differences that matter in India are elsewhere. Here is how to compare suppliers on energy at your duty point, ratings for Indian conditions, monitoring, control and local support, and where Garvata fits.
+metaDescription: "Compare EC plug fan suppliers in India on duty-point input power, 60 °C and IP55 ratings, Modbus telemetry, speed control software and local support."
+image: "/products/ec-motor.webp"
+imageAlt: "Garvata EC motor engineered in India"
 date: 2026-10-15
 category: EC fans
 author: Garvata Labs
@@ -69,6 +73,8 @@ It would be misleading to compare without saying this. The established European 
 
 **Local engineering, and a local motor on the way.** Our team in India handles selection, commissioning and support. Today our EC fans use motors imported from Germany, like almost every EC fan sold in India. We are developing our own [EC motor](/products#ec-motor), engineered in India and to be built here under contract manufacturing, to reduce cost, lead time and dependence on a few overseas suppliers. It is in development and not yet in production.
 
+![Garvata EC motor engineered in India](/products/ec-motor.webp)
+
 ## Questions to ask any EC fan supplier
 
 1. What is the input power at my airflow and static pressure, and how was it measured (ISO 5801 or AMCA 210)?
@@ -81,7 +87,7 @@ It would be misleading to compare without saying this. The established European 
 
 Ask every supplier the same questions and compare the cost over ten years, not the price on the quote.
 
-*Garvata EC fans are available now. Send us your AHU schedule and we will propose a selection at your duty points, along with the energy it would use. [Talk to us](/contact?from=products).*
+*Garvata EC fans are available now. [Model your duty points in our ROI calculator](/calculate) or [talk to us](/contact) with your AHU schedule.*
 
 ## Sources
 

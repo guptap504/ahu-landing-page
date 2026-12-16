@@ -1,5 +1,12 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './index.css'
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+import { preloadRoute } from "./lib/routeLoaders";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+
+preloadRoute(window.location.pathname)
+  .catch(() => {})
+  .finally(() => {
+    createRoot(root).render(<App />);
+  });

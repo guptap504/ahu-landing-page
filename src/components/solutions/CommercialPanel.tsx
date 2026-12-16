@@ -1,7 +1,7 @@
 import { HowItWorksSteps } from "@/components/site/sections";
 import { PillLink, StatGrid } from "@/components/site/ui";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { PanelIntro, PanelProducts, PanelSection } from "./Panel";
+import { PanelGuides, PanelIntro, PanelProducts, PanelSection } from "./Panel";
 
 const stats = [
   {
@@ -137,14 +137,20 @@ export default function CommercialPanel() {
       <PanelIntro
         title="Cut AHU energy costs"
         accent="by up to 60%"
-        description="Garvata EC fans and autonomous control retrofit into your existing air handling units — reducing energy spend, preventing breakdowns and running without manual intervention."
+        description="Garvata EC fans and autonomous control retrofit into your existing air handling units, reducing energy spend, preventing breakdowns and running without manual intervention."
         status="available"
         actions={
-          <PillLink
-            to="/contact?from=commercial"
-          >
-            Talk to sales
-          </PillLink>
+          <>
+            <PillLink
+              to="/contact"
+              state={{ from: "commercial" }}
+            >
+              Talk to sales
+            </PillLink>
+            <PillLink variant="outline" to="/calculate">
+              Calculate ROI
+            </PillLink>
+          </>
         }
         visual={
           <div className="overflow-hidden rounded-[1.5rem] border border-gray-200">
@@ -174,9 +180,9 @@ export default function CommercialPanel() {
         <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-12">
           {valueProps.map((prop) => (
             <div key={prop.title}>
-              <h4 className="mb-2 font-serif text-lg font-semibold text-gray-900">
+              <h3 className="mb-2 font-serif text-lg font-semibold text-gray-900">
                 {prop.title}
-              </h4>
+              </h3>
               <p className="leading-relaxed text-gray-600">{prop.text}</p>
             </div>
           ))}
@@ -190,7 +196,7 @@ export default function CommercialPanel() {
         description={
           <p>
             Swapping the fan helps. Swapping the fan and letting it run itself
-            is where the savings — and the maintenance benefits — compound.
+            is where the savings and the maintenance benefits compound.
           </p>
         }
       >
@@ -249,7 +255,7 @@ export default function CommercialPanel() {
         description={
           <p>
             Each AHU gets an edge controller. The controllers talk to our AI.
-            The AI tunes every fan for the conditions on the floor — and you
+            The AI tunes every fan for the conditions on the floor, and you
             watch it all from one dashboard.
           </p>
         }
@@ -258,6 +264,30 @@ export default function CommercialPanel() {
       </PanelSection>
 
       <PanelProducts industry="IT parks" ids={["ahu-control", "ec-fans"]} />
+
+      <PanelGuides
+        industry="IT parks"
+        guides={[
+          {
+            slug: "ec-fan-retrofit-ahu-india",
+            title: "EC Fan Retrofit for AHUs in India: Cost, Savings and Payback",
+            summary:
+              "Worked payback math at ₹10 per unit for 24x7 and 12-hour commercial AHUs, plus what moves the numbers.",
+          },
+          {
+            slug: "why-upgrade-ahu-fans-india",
+            title: "Why India's AHUs Need an Upgrade: The Business Case for EC Fans",
+            summary:
+              "Why legacy belt-driven AHUs waste power and how phased fan-section upgrades fit planned maintenance.",
+          },
+          {
+            slug: "ec-vs-ac-fans-ahu-india",
+            title: "EC vs AC Fans for AHUs: An Indian Buyer's Guide",
+            summary:
+              "Comparing belt-driven AC blowers, AC motors with VFDs and direct-drive EC plug fans on lifecycle cost.",
+          },
+        ]}
+      />
     </>
   );
 }

@@ -1,6 +1,10 @@
 ---
 title: "Why India's AHUs Need an Upgrade: The Business Case for EC Fans"
+seoTitle: "Why Upgrade Old AHU Fans in India (ROI)"
 description: Most AHUs in Indian offices, IT parks, hospitals and plants were bought on first cost and still run belt-driven fans at fixed speed. With power at ₹10 a unit, cooling demand rising and ESG reporting tightening, here is the case for upgrading the fan section, and how to do it without replacing the AHU.
+metaDescription: "Legacy belt-driven AHU fans cost ~₹2.1 crore/year across 40 units at ₹10/kWh. See the business case for EC fan-section retrofits and AI speed control."
+image: "/products/ahu.webp"
+imageAlt: "Commercial air handling unit installed on an Indian building"
 date: 2026-10-15
 category: Commercial buildings
 author: Garvata Labs
@@ -41,6 +45,8 @@ Take an IT park with 40 AHUs, each with a 6 kW belt-driven fan running 24x7:
 
 Replacing a whole AHU means new casings, coils, ductwork connections, cranes and long shutdowns. In most cases the casing and coils are fine; the fan section is what wastes energy. An **EC fan retrofit** replaces only the blower, motor, belts and pulleys with one or more direct-drive EC plug fans:
 
+![Commercial air handling unit installed on an Indian building](/products/ahu.webp)
+
 - **Same casing, same coils.** The new fans mount in the existing fan section.
 - **Short shutdowns.** A typical swap fits within a planned maintenance window. Phased replacement keeps the building running.
 - **Built-in speed control.** EC fans take a speed command directly, with no separate VFD.
@@ -66,11 +72,11 @@ If you tick three or more, an energy survey will almost certainly find a busines
 ## How to start
 
 1. **Survey.** Measure fan input power and running hours on a sample of AHUs, and collect the AHU schedule.
-2. **Estimate.** Multiply fan kW by running hours and your tariff to get today's cost, then apply 30–50% to size the savings across the portfolio.
+2. **Estimate.** Multiply fan kW by running hours and your tariff to get today's cost, or enter your schedule into our [EC Fan & AHU Retrofit ROI Calculator](/calculate) (see [EC Fan Retrofit for AHUs in India](/blog/ec-fan-retrofit-ahu-india) for worked math).
 3. **Pilot.** Retrofit a few AHUs with EC fans and control, and meter before and after.
 4. **Roll out** in phases, worst performers first, during planned maintenance windows.
 
-*Garvata EC fans and GarvataAI AHU Control are available now. [See the commercial solution](/solutions/commercial) or [talk to us about your buildings](/contact?from=commercial).*
+*Garvata EC fans and GarvataAI AHU Control are available now. [See the commercial solution](/solutions/commercial), [watch the platform demo](/demo), or [talk to us about your buildings](/contact).*
 
 ## Sources
 

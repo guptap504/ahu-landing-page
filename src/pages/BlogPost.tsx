@@ -1,35 +1,35 @@
 import { Container } from "@/components/site/ui";
 import { findPost, relatedPosts } from "@/content/blog";
+import { contactState, isContactContext } from "@/content/contact";
 import { formatDate, postJsonLd, type Post } from "@/lib/posts";
 import { slugify } from "@/lib/slugify";
-import { SITE_URL, usePageMeta } from "@/lib/usePageMeta";
+import { SITE_URL, breadcrumbJsonLd, usePageMeta } from "@/lib/usePageMeta";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import NotFound from "./NotFound";
 
-// Adds the post's BlogPosting JSON-LD and marks the page as an article for
-// Open Graph, undoing both on unmount.
-function useArticleMeta(post: Post) {
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(postJsonLd(post, SITE_URL));
-    document.head.appendChild(script);
-    const ogType = document.querySelector('meta[property="og:type"]');
-    const previousType = ogType?.getAttribute("content");
-    ogType?.setAttribute("content", "article");
-    return () => {
-      script.remove();
-      if (previousType) ogType?.setAttribute("content", previousType);
-    };
-  }, [post]);
-}
-
 function Article({ post }: { post: Post }) {
   const navigate = useNavigate();
-  usePageMeta(post.title, post.description, `/blog/${post.slug}`);
-  useArticleMeta(post);
+  const path = `/blog/${post.slug}`;
+  usePageMeta(
+    post.seoTitle ?? post.title,
+    post.metaDescription ?? post.description,
+    path,
+    {
+      type: "article",
+      image: post.image,
+      imageAlt: post.imageAlt,
+      jsonLd: [
+        postJsonLd(post, SITE_URL),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.seoTitle ?? post.title, path },
+        ]),
+      ],
+    },
+  );
   const related = relatedPosts(post.slug);
 
   // Links inside the Markdown are plain anchors; route internal ones through
@@ -51,6 +51,15 @@ function Article({ post }: { post: Post }) {
     const href = anchor.getAttribute("href") ?? "";
     if (href.startsWith("/")) {
       event.preventDefault();
+      if (href === "/contact" || href.startsWith("/contact?")) {
+        const query = href.split("?")[1] ?? "";
+        const from = new URLSearchParams(query).get("from");
+        navigate(
+          "/contact",
+          isContactContext(from) ? { state: contactState(from) } : undefined,
+        );
+        return;
+      }
       navigate(href);
     }
   };

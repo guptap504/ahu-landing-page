@@ -1,6 +1,10 @@
 ---
 title: "EC Fans for Indian Data Centers: CRAH Retrofits, Fan Walls and What They Save"
+seoTitle: "EC Fans for Indian Data Centers & CRAH Units"
 description: CRAH and CRAC fans run every hour of the year, and every watt they draw ends up as heat the cooling plant must remove. How EC fan retrofits and fan walls cut that load in Indian data halls, what it is worth at PUE 1.3–1.4 and ₹10 per unit, and how to retrofit without risking uptime.
+metaDescription: "CRAH and CRAC fans run 8,760 hours a year and add heat to the hall. See how EC fan retrofits and fan walls cut cooling load at PUE 1.3–1.4 in India."
+image: "/products/ec-fan.webp"
+imageAlt: "Garvata EC plug fan for CRAH retrofits and fan walls"
 date: 2026-10-15
 category: Data centers
 author: Garvata Labs
@@ -12,6 +16,8 @@ keywords: [EC fan data center, CRAH EC fan retrofit, fan wall data center India,
 Liquid cooling gets the headlines, but most of India's operating data center capacity is still cooled by air, through CRAH units on chilled water, DX CRAC units, or fan walls. Every one of them depends on fans, and in older halls those fans are often AC motors running at or near full speed. This article covers the options for Indian operators: retrofitting existing units, specifying fan walls in new halls, and getting the savings without putting uptime at risk.
 
 For the bigger picture of cooling energy in Indian facilities, see [Data Center Cooling Energy in India](/blog/data-center-cooling-energy-india).
+
+![Garvata EC plug fan for CRAH retrofits and fan walls](/products/ec-fan.webp)
 
 ## Why fans matter more than their size suggests
 
@@ -65,9 +71,9 @@ The saving is understated, because every kWh of fan energy saved is also a kWh o
 
 Garvata builds the fans and the control for this. **Garvata EC fans** (available now) are rated for −25 to +60 °C ambient and 380–480 V supply, designed to IEEE 519 harmonic limits, and report speed, temperature, power and vibration over Modbus. **Garvata Cooling OS** (in early access) coordinates every CRAC and CRAH as one system against rack-inlet conditions, through your BMS and with a safety check on every change. Our own precision cooling units, with EC fan arrays and the controller built in, are planned.
 
-We cover the control side in [AI for Data Center Cooling](/blog/ai-data-center-cooling).
+We cover the control side in [AI for Data Center Cooling](/blog/ai-data-center-cooling), and you can model multi-unit fan upgrades in our [EC Fan ROI Calculator](/calculate).
 
-*[See the data center solution](/solutions/data-centers) or [ask about the pilot programme](/contact?from=data-centers).*
+*[See the data center solution](/solutions/data-centers) or [ask about the pilot programme](/contact).*
 
 ## Sources
 

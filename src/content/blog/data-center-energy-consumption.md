@@ -1,6 +1,8 @@
 ---
 title: "How Much Electricity Do Data Centers Use? (2026 Guide)"
+seoTitle: "Data Center Electricity Use in India (2026)"
 description: Data centers used about 415 TWh in 2024 and are on track to double by 2030. Here is where that energy goes, what is driving the growth, what it means for India, and what one point of PUE costs in rupees.
+metaDescription: "Global data centers used ~415 TWh in 2024 and India's 13 TWh load may quadruple by 2030. See where the power goes and what 0.1 of PUE costs in rupees."
 date: 2026-10-15
 category: Data centers
 author: Garvata Labs
@@ -100,7 +102,7 @@ The IT load is set by the business. The overhead is an engineering and operation
 
 Demand will keep rising, so the operators who do best will be the ones who stop wasting energy on cooling the IT doesn't need.
 
-*Garvata Cooling OS, our supervisory control for data center cooling, is in early access. [See how it works](/solutions/data-centers) or [ask about the pilot programme](/contact?from=data-centers).*
+*Garvata Cooling OS, our supervisory control for data center cooling, is in early access. [See how it works](/solutions/data-centers) or [ask about the pilot programme](/contact).*
 
 ## Sources
 

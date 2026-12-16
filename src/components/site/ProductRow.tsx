@@ -38,9 +38,9 @@ export default function ProductRow({
             <StatusBadge status={status} />
           </div>
         )}
-        <h3 className="font-serif text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+        <h2 className="font-serif text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
           {name}
-        </h3>
+        </h2>
         <p className="mt-3 text-lg font-semibold text-gray-700">{tagline}</p>
         <p className="mt-5 leading-relaxed text-gray-600">{description}</p>
         {points && (

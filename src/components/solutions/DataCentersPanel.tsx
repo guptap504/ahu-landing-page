@@ -1,12 +1,12 @@
 import { PillLink } from "@/components/site/ui";
 import { CoolingOsPipeline } from "@/components/site/visuals";
 import { ArrowRight } from "lucide-react";
-import { PanelIntro, PanelProducts, PanelSection } from "./Panel";
+import { PanelGuides, PanelIntro, PanelProducts, PanelSection } from "./Panel";
 
 const problems = [
   {
     title: "Static rules",
-    text: "Cooling is modulated on fixed rules, mostly against return-air temperature — not what servers actually breathe.",
+    text: "Cooling is modulated on fixed rules, mostly against return-air temperature rather than what servers actually breathe.",
   },
   {
     title: "Reactive control",
@@ -18,7 +18,7 @@ const problems = [
   },
   {
     title: "No coordination",
-    text: "Neighbouring units work against each other — one humidifying while the next dehumidifies, one reheating air another just cooled.",
+    text: "Neighbouring units work against each other: one humidifying while the next dehumidifies, one reheating air another just cooled.",
   },
 ];
 
@@ -39,7 +39,7 @@ const pillars = [
     num: "03",
     label: "Control",
     title: "Closed-loop, multi-parameter control",
-    text: "Modulates fans, valves and cooling capacity against rack-inlet conditions — not a single room signal.",
+    text: "Modulates fans, valves and cooling capacity against rack-inlet conditions rather than a single room signal.",
   },
 ];
 
@@ -124,11 +124,12 @@ export default function DataCentersPanel() {
       <PanelIntro
         title="AI native cooling"
         accent="for data centers"
-        description="Garvata Cooling OS runs your cooling as one system — predicting thermal risk, coordinating every CRAC and CRAH, and controlling fans, valves and capacity against rack-inlet conditions."
+        description="Garvata Cooling OS runs your cooling as one system: predicting thermal risk, coordinating every CRAC and CRAH, and controlling fans, valves and capacity against rack-inlet conditions."
         status="piloting"
         actions={
           <PillLink
-            to="/contact?from=data-centers"
+            to="/contact"
+            state={{ from: "data-centers" }}
           >
             Request early access
           </PillLink>
@@ -151,7 +152,7 @@ export default function DataCentersPanel() {
         description={
           <p>
             As rack densities climb, cooling that was tuned once and left alone
-            wastes energy and leaves hot spots unmanaged — costing energy and
+            wastes energy and leaves hot spots unmanaged, costing energy and
             usable compute capacity.
           </p>
         }
@@ -174,7 +175,7 @@ export default function DataCentersPanel() {
         accent="predict, coordinate, control"
         description={
           <p>
-            Manage a complex cooling plant as one operating layer — improving
+            Manage a complex cooling plant as one operating layer to improve
             efficiency, reliability and the compute capacity you can safely
             run.
           </p>
@@ -198,11 +199,11 @@ export default function DataCentersPanel() {
                   {pillar.label}
                 </span>
               </div>
-              <h4
+              <h3
                 className={`font-serif text-2xl font-semibold ${i === 0 ? "text-white" : "text-gray-900"}`}
               >
                 {pillar.title}
-              </h4>
+              </h3>
               <p
                 className={`mt-3 leading-relaxed ${i === 0 ? "text-slate-300" : "text-gray-600"}`}
               >
@@ -220,7 +221,7 @@ export default function DataCentersPanel() {
         description={
           <p>
             Cooling OS is a supervisory layer. It doesn't replace your DCIM or
-            BMS — it turns their context into coordinated action.
+            BMS; it turns their context into coordinated action.
           </p>
         }
       >
@@ -236,9 +237,9 @@ export default function DataCentersPanel() {
                   >
                     {layer.num}
                   </span>
-                  <h4 className="mt-4 font-serif text-xl font-semibold">
+                  <h3 className="mt-4 font-serif text-xl font-semibold">
                     {layer.name}
-                  </h4>
+                  </h3>
                   <p
                     className={`mt-1 text-sm font-semibold ${layer.highlight ? "text-navy/80" : "text-cyan-300"}`}
                   >
@@ -283,9 +284,9 @@ export default function DataCentersPanel() {
       >
         <div className="grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr]">
           <div className="rounded-2xl border border-gray-200 bg-white p-6 lg:p-8">
-            <h4 className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-gray-500">
+            <h3 className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-gray-500">
               Signals in
-            </h4>
+            </h3>
             <ul className="flex flex-wrap gap-2">
               {inputs.map((input) => (
                 <li
@@ -304,9 +305,9 @@ export default function DataCentersPanel() {
             </span>
           </div>
           <div className="rounded-2xl border border-gray-200 bg-white p-6 lg:p-8">
-            <h4 className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-gray-500">
+            <h3 className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-gray-500">
               Actions out, via BMS
-            </h4>
+            </h3>
             <ul className="flex flex-wrap gap-2">
               {outputs.map((output) => (
                 <li
@@ -328,9 +329,9 @@ export default function DataCentersPanel() {
               key={item.title}
               className="rounded-[1.5rem] border border-gray-200 bg-white p-7"
             >
-              <h4 className="font-serif text-xl font-semibold text-gray-900">
+              <h3 className="font-serif text-xl font-semibold text-gray-900">
                 {item.title}
-              </h4>
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-gray-600">
                 {item.text}
               </p>
@@ -342,6 +343,30 @@ export default function DataCentersPanel() {
       <PanelProducts
         industry="data centers"
         ids={["cooling-os", "ec-fans", "ec-motor", "precision-cooling"]}
+      />
+
+      <PanelGuides
+        industry="data centers"
+        guides={[
+          {
+            slug: "ai-data-center-cooling",
+            title: "AI for Data Center Cooling: How It Works and What It Saves",
+            summary:
+              "How supervisory AI control works, what published deployments save (10–30%), and the safety questions to ask.",
+          },
+          {
+            slug: "data-center-cooling-energy-india",
+            title: "Data Center Cooling Energy in India: Where It Goes and How to Cut It",
+            summary:
+              "Where cooling kWh actually go in Indian climate zones and the practical levers that lower PUE.",
+          },
+          {
+            slug: "ec-fans-data-centers-india",
+            title: "EC Fans for Indian Data Centers: CRAH Retrofits and Fan Walls",
+            summary:
+              "Economics of CRAH EC fan retrofits and fan walls at PUE 1.3–1.4 and ₹10 per unit without risking uptime.",
+          },
+        ]}
       />
     </>
   );

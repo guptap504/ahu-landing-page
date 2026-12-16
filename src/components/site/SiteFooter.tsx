@@ -1,5 +1,5 @@
 import { fanDocuments } from "@/content/catalog";
-import { Mail } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type FooterLink = { label: string; to?: string; href?: string };
@@ -38,6 +38,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Resources",
     links: [
+      { label: "ROI Calculator", to: "/calculate" },
       { label: "Product Demo", to: "/demo" },
       { label: "Blog", to: "/blog" },
       ...fanDocuments.map((doc) => ({
@@ -63,13 +64,19 @@ export default function SiteFooter() {
               AI native cooling for data centers, commercial IT parks and pharma
               manufacturing.
             </p>
-            <a
-              href="mailto:hello@garvata.com"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-slate-300 hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-              hello@garvata.com
-            </a>
+            <div className="mt-6 flex flex-col items-start gap-1">
+              <a
+                href="mailto:hello@garvata.com"
+                className="inline-flex min-h-[40px] items-center gap-2 text-sm text-slate-300 hover:text-white"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                hello@garvata.com
+              </a>
+              <p className="inline-flex min-h-[32px] items-center gap-2 text-sm text-slate-400">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Delhi, India
+              </p>
+            </div>
           </div>
 
           {columns.map((column) => (

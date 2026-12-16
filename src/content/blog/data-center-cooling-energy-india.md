@@ -1,6 +1,10 @@
 ---
 title: "Data Center Cooling Energy in India: Where It Goes and How to Cut It"
+seoTitle: "Data Center Cooling Energy in India & PUE"
 description: Cooling is the largest energy cost in a data center after the IT itself, and India's heat and humidity make it harder to control. A practical guide to where cooling energy goes, why so much is wasted, and the levers that bring it down.
+metaDescription: "Cooling is a data center's largest energy overhead. See where cooling kWh go in India's heat and monsoon humidity, and the five levers that lower PUE."
+image: "/products/precision-cooling-unit.webp"
+imageAlt: "Garvata precision cooling unit concept render"
 date: 2026-10-15
 category: Data centers
 author: Garvata Labs
@@ -65,7 +69,7 @@ Each lever makes the next one more effective. Containment makes it safe to raise
 
 That last step is where AI is starting to make a measurable difference. We look at how it works, and what published deployments have achieved, in [AI for Data Center Cooling: How It Works and What It Saves](/blog/ai-data-center-cooling).
 
-*Garvata builds both halves of this: EC fans that modulate efficiently, and Cooling OS, supervisory control that runs CRAC and CRAH units as one system (now in early access). [See the data center solution](/solutions/data-centers).*
+*Garvata builds both halves of this: EC fans that modulate efficiently, and Cooling OS, supervisory control that runs CRAC and CRAH units as one system (now in early access). [See the data center solution](/solutions/data-centers) or [talk to our engineering team](/contact).*
 
 ## Sources
 

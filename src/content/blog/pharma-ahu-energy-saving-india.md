@@ -1,6 +1,10 @@
 ---
 title: "Pharma AHU Energy in India: How to Save Power Without Risking GMP"
+seoTitle: "Pharma Cleanroom AHU Energy Saving (GMP)"
 description: HVAC is the largest energy load in most pharma plants, and revised Schedule M has many Indian manufacturers upgrading it now. Where AHU energy can be saved without touching validated conditions, where it needs a risk assessment first, and how to plan an EC fan retrofit through change control.
+metaDescription: "HVAC uses 36–67% of pharma plant energy. Learn how Indian manufacturers cut cleanroom AHU power under revised Schedule M without risking GMP pressure limits."
+image: "/products/edge-controller.webp"
+imageAlt: "Garvata edge controller for cleanroom AHU differential-pressure control"
 date: 2026-10-15
 category: Pharma
 author: Garvata Labs
@@ -45,7 +49,7 @@ One cleanroom AHU with an 11 kW belt-driven fan, running 24x7 at fixed design ai
 | Saving at 25% (EC fans, same airflow) | ₹2.4 lakh | ₹72 lakh |
 | CO₂ avoided per year | 17 tonnes | 513 tonnes |
 
-*Assumptions: 8,760 hours; a 25% saving from the fan swap alone, at the low end of published results; no change to airflow or operating modes; CEA grid emission factor of 0.71 tCO₂/MWh. Constant-airflow control and validated setback would add to this.*
+*Assumptions: 8,760 hours; a 25% saving from the fan swap alone, at the low end of published results; no change to airflow or operating modes; CEA grid emission factor of 0.71 tCO₂/MWh. Constant-airflow control and validated setback would add to this. See [EC Fan Retrofit for AHUs in India](/blog/ec-fan-retrofit-ahu-india) for payback benchmarks, or test your own schedule in our [AHU ROI Calculator](/calculate).*
 
 ## Planning a retrofit through change control
 
@@ -61,7 +65,9 @@ A fan change on a validated HVAC system is a GMP change. Plan it with QA from th
 
 **Garvata EC fans** replace belt-driven blowers in existing AHU sections and report speed, temperature, power and vibration. **GarvataAI AHU Control** has a mode for pharma and R&D that prioritises room pressure: supply and exhaust fan speeds respond to differential-pressure readings, and the controller only chooses speeds inside the airflow and pressure limits you set. It works alongside your BMS over Modbus or BACnet. Both are available now.
 
-*[See the pharma solution](/solutions/pharma) or [talk to us about your production site](/contact?from=pharma).*
+![Garvata edge controller for cleanroom AHU differential-pressure control](/products/edge-controller.webp)
+
+*[See the pharma solution](/solutions/pharma), [watch the control platform demo](/demo), or [talk to us about your production site](/contact).*
 
 ## Sources
 

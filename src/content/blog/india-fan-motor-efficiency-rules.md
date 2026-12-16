@@ -1,6 +1,8 @@
 ---
 title: "IE2 to IE5 and ECBC: India's Efficiency Rules for HVAC Fans and Motors"
+seoTitle: "IE2 to IE5 & ECBC HVAC Fan Rules in India"
 description: What Indian law actually requires of AHU fans and motors, what the Energy Conservation Building Code asks for at each tier, where EC fans fit, and why the legal minimum is a poor guide to what you should buy.
+metaDescription: "What IS 12615 and BEE's ECBC actually require for AHU fans and motors in India, why EC fans are IE5-equivalent, and how to specify past the legal floor."
 date: 2026-10-15
 category: Regulation
 author: Garvata Labs
@@ -68,7 +70,7 @@ When you specify AHU fans:
 3. **Require variable speed and a control strategy**, so the SuperECBC part-load clause is met in practice, not just on paper.
 4. **Ask EC fan suppliers how efficiency was established**: the IE5-equivalent basis and the airflow test standard (ISO 5801 or AMCA 210).
 
-*Garvata EC fans are rated IE5-equivalent and are controlled by GarvataAI AHU Control. [See the products](/products) or [talk to us about a specification](/contact?from=products).*
+*Garvata EC fans are rated IE5-equivalent and are controlled by GarvataAI AHU Control. [See the products](/products), [calculate AHU retrofit savings](/calculate), or [talk to us about a specification](/contact).*
 
 ## Sources
 

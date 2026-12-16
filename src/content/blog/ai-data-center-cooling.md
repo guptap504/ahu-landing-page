@@ -1,6 +1,10 @@
 ---
 title: "AI for Data Center Cooling: How It Works and What It Saves"
+seoTitle: "AI Data Center Cooling: How It Works & Saves"
 description: AI control has cut data center cooling energy by roughly 10–30% in published deployments, from Google to telecom operators. A plain-English guide to how it works, what the evidence shows, and the safety questions to ask before you let software touch your cooling.
+metaDescription: "AI control cuts data center cooling energy by 10–30% in published deployments. Learn how supervisory AI works, what it saves in India and key safety rules."
+image: "/products/precision-cooling-unit.webp"
+imageAlt: "Garvata precision cooling unit concept render"
 date: 2026-10-15
 category: AI control
 author: Garvata Labs
@@ -100,7 +104,7 @@ The optimiser minimises cooling energy while **heavily penalising any deviation 
 
 Cooling OS is **in early access**: we are taking on a small number of pilot sites ahead of general availability. On the equipment side, **Garvata EC fans** (available now) give the control layer efficient, monitored airflow to work with.
 
-*[See how Cooling OS works](/solutions/data-centers) or [apply for the pilot programme](/contact?from=data-centers).*
+*[See how Cooling OS works](/solutions/data-centers), [watch the autonomous control demo](/demo), or [apply for the pilot programme](/contact).*
 
 ## Sources
 

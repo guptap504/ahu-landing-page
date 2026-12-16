@@ -99,10 +99,10 @@ export const industries: {
 export const fanDocuments = [
   {
     label: "7.5K EC Fan Configuration",
-    href: "/documents/Garvata AI EC Fan Configuration_7.5K.pdf",
+    href: "/documents/garvata-ec-fan-configuration-7-5k.pdf",
   },
   {
     label: "10K EC Fan Configuration",
-    href: "/documents/Garvata AI EC Fan Configuration_10K.pdf",
+    href: "/documents/garvata-ec-fan-configuration-10k.pdf",
   },
 ];

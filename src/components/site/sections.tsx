@@ -9,7 +9,7 @@ const howItWorksSteps = [
   {
     num: "02",
     title: "Run locally",
-    desc: "Edge controllers keep running the fans on their own — even if the network goes down.",
+    desc: "Edge controllers keep running the fans on their own, even if the network goes down.",
   },
   {
     num: "03",
@@ -45,7 +45,7 @@ export function HowItWorksSteps() {
 }
 
 const howItWorksIntro =
-  "Each unit gets an edge controller. The controllers talk to our AI. The AI tunes every fan for the conditions in the room — and you watch it all from one dashboard.";
+  "Each unit gets an edge controller. The controllers talk to our AI. The AI tunes every fan for the conditions in the room, and you watch it all from one dashboard.";
 
 export function HowItWorks() {
   return (
@@ -73,8 +73,8 @@ export function RoiCallout() {
             layout="stacked"
           >
             <p>
-              Enter your AHUs — airflow, run hours, motor rating and VFD
-              frequency — and get a per-unit EC fan selection with energy
+              Enter your AHUs (airflow, run hours, motor rating and VFD
+              frequency) and get a per-unit EC fan selection with energy
               savings and payback. Export the results to Excel.
             </p>
           </SectionHeading>

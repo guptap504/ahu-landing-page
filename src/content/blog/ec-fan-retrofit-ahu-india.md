@@ -1,6 +1,10 @@
 ---
 title: "EC Fan Retrofit for AHUs in India: Cost, Savings and Payback"
+seoTitle: "AHU EC Fan Retrofit Cost & Payback in India"
 description: How much does replacing a belt-driven AHU fan with an EC plug fan save at ₹10 per unit, and how fast does it pay back? A worked example for Indian IT parks, hospitals and plants, the factors that move the numbers, and how to estimate your own.
+metaDescription: "Worked AHU EC fan retrofit economics at ₹10/kWh for Indian IT parks, hospitals and plants: typical 30–50% fan energy savings, payback math and ROI calculator."
+image: "/products/ec-fan.webp"
+imageAlt: "Garvata direct-drive EC plug fan for AHU retrofits"
 date: 2026-10-15
 category: EC fans
 author: Garvata Labs
@@ -12,6 +16,8 @@ keywords: [EC fan retrofit, AHU retrofit India, AHU energy saving, EC fan paybac
 An EC fan retrofit is one of the few energy projects that a facility head can scope, cost and justify in a few weeks, with no change to the building and little downtime. This article walks through the economics for Indian sites, using numbers you can check against your own meters.
 
 If you are still choosing between technologies, read [EC vs AC Fans for AHUs: An Indian Buyer's Guide](/blog/ec-vs-ac-fans-ahu-india) first.
+
+![Garvata direct-drive EC plug fan for AHU retrofits](/products/ec-fan.webp)
 
 ## Where the savings come from
 
@@ -60,11 +66,11 @@ Installed cost depends on fan size, the number of fans per AHU, mounting changes
 1. **Measure input power** on each AHU fan with a clamp meter or the panel meter, at normal running.
 2. **Record running hours** per day, and whether the AHU runs at the same speed throughout.
 3. **Note the duty:** design airflow (CFM or m³/h) and static pressure from the AHU schedule or nameplate.
-4. **Run the numbers** using the worked example above: fan kW × hours × ₹ per unit gives today's cost, and 30–50% of it is the range to expect.
+4. **Run the numbers** using the worked example above, or enter your AHU schedule directly into our [EC Fan & AHU Retrofit ROI Calculator](/calculate) to get a per-unit fan selection, payback in months and an Excel export.
 
 Or send us the schedule and we will validate the fan selection, check site conditions and confirm the numbers for your building.
 
-*Garvata EC fans and GarvataAI AHU Control are available now. [See the commercial solution](/solutions/commercial) or [talk to us about your AHUs](/contact?from=commercial).*
+*Garvata EC fans and GarvataAI AHU Control are available now. [See the commercial solution](/solutions/commercial), [watch the platform demo](/demo), or [talk to us about your AHUs](/contact).*
 
 ## Sources
 

@@ -48,6 +48,11 @@ function renderBody(body: string) {
         const rel = external ? ' target="_blank" rel="noopener noreferrer"' : "";
         return `<a href="${href}"${titleAttr}${rel}>${text}</a>`;
       },
+      image({ href, title, text }: Tokens.Image) {
+        const alt = text.replace(/"/g, "&quot;");
+        const caption = title ? `<figcaption>${title}</figcaption>` : "";
+        return `<figure class="my-8 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50"><img src="${href}" alt="${alt}" loading="lazy" class="mx-auto max-h-96 w-full object-contain p-6" />${caption}</figure>`;
+      },
     },
   });
   return { html: marked.parse(body, { async: false }) as string, headings };
@@ -64,7 +69,11 @@ export function parsePost(slug: string, source: string): Post {
   return {
     slug,
     title: asString(data.title),
+    seoTitle: data.seoTitle ? asString(data.seoTitle) : undefined,
     description: asString(data.description),
+    metaDescription: data.metaDescription ? asString(data.metaDescription) : undefined,
+    image: data.image ? asString(data.image) : undefined,
+    imageAlt: data.imageAlt ? asString(data.imageAlt) : undefined,
     date: asString(data.date),
     updated: data.updated ? asString(data.updated) : undefined,
     category: asString(data.category),

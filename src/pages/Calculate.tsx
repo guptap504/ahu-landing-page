@@ -1,6 +1,6 @@
 import PageIntro from "@/components/site/PageIntro";
 import { Container } from "@/components/site/ui";
-import { usePageMeta } from "@/lib/usePageMeta";
+import { SITE_URL, breadcrumbJsonLd, usePageMeta } from "@/lib/usePageMeta";
 import {
   Download,
   FolderOpen,
@@ -579,9 +579,32 @@ const Calculate = () => {
   );
 
   usePageMeta(
-    "ROI Calculator",
-    "Calculate project-level ROI for Garvata EC fan AHU retrofits.",
-    "/calculate"
+    "EC Fan & AHU Retrofit ROI Calculator",
+    "Estimate multi-AHU EC fan retrofit energy savings, fan selection and payback in months using Indian power tariffs and fan curves, with Excel export.",
+    "/calculate",
+    {
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "ROI Calculator", path: "/calculate" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Garvata EC Fan & AHU Retrofit ROI Calculator",
+          url: `${SITE_URL}/calculate`,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "All",
+          description:
+            "Interactive multi-AHU EC fan selection, energy savings and payback calculator for Indian commercial, pharma and data center facilities, with Excel workbook export.",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "INR",
+          },
+        },
+      ],
+    },
   );
 
   const results = useMemo(

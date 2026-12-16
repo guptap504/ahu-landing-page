@@ -1,4 +1,4 @@
-import { contactHref, contextForPath } from "@/content/contact";
+import { contactState, contextForPath } from "@/content/contact";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -72,7 +72,8 @@ export default function SiteHeader() {
 
           <div className="flex items-center gap-1">
             <Link
-              to={contactHref(contextForPath(pathname))}
+              to="/contact"
+              state={contactState(contextForPath(pathname))}
               className="hidden min-h-[48px] items-center gap-3 rounded-full bg-cyan-400 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-navy transition-colors hover:bg-cyan-300 sm:inline-flex"
             >
               Contact
@@ -127,7 +128,8 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Link
-            to={contactHref(contextForPath(pathname))}
+            to="/contact"
+            state={contactState(contextForPath(pathname))}
             onClick={close}
             className="mt-4 rounded-full bg-cyan-400 px-5 py-3 text-center font-semibold text-navy"
           >

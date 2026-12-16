@@ -4,7 +4,7 @@ import CommercialPanel from "@/components/solutions/CommercialPanel";
 import DataCentersPanel from "@/components/solutions/DataCentersPanel";
 import PharmaPanel from "@/components/solutions/PharmaPanel";
 import { industries, type IndustryId } from "@/content/catalog";
-import { usePageMeta } from "@/lib/usePageMeta";
+import { breadcrumbJsonLd, usePageMeta } from "@/lib/usePageMeta";
 import type { ComponentType } from "react";
 import { Link, useParams } from "react-router-dom";
 import NotFound from "./NotFound";
@@ -13,27 +13,31 @@ const pages: Record<
   IndustryId,
   {
     panel: ComponentType;
+    breadcrumb: string;
     title: string;
     description: string;
   }
 > = {
   "data-centers": {
     panel: DataCentersPanel,
-    title: "Data Center Solutions",
+    breadcrumb: "Data Center Cooling",
+    title: "AI Data Center Cooling & CRAH Control",
     description:
-      "Garvata Cooling OS predicts thermal risk, coordinates CRAC and CRAH units as one system, and controls fans, valves and capacity against rack-inlet conditions. Early access open.",
+      "Garvata Cooling OS predicts thermal risk, coordinates CRAC and CRAH units, and controls fans and valves against rack-inlet conditions. Early access open.",
   },
   commercial: {
     panel: CommercialPanel,
-    title: "Commercial IT Park Solutions",
+    breadcrumb: "Commercial IT Parks",
+    title: "AHU EC Fan Retrofit & AI HVAC Control",
     description:
-      "Retrofit AHUs with Garvata EC fans and autonomous control. Cut AHU fan energy by up to 60%, prevent breakdowns and run without manual tuning.",
+      "Retrofit commercial IT park AHUs with Garvata EC fans and autonomous AI control. Cut AHU fan energy by up to 60% with typical 18–20 month payback.",
   },
   pharma: {
     panel: PharmaPanel,
-    title: "Pharma Solutions",
+    breadcrumb: "Pharma Cleanrooms",
+    title: "Pharma Cleanroom AHU Control & EC Fans",
     description:
-      "Garvata EC fans and autonomous AHU control for pharma clean rooms and labs: hold room pressure differentials, including negative pressure for containment, within the limits you set — with lower fan energy.",
+      "Garvata EC fans and autonomous AHU control for pharma clean rooms and labs. Hold strict room pressure differentials inside GMP limits with lower fan energy.",
   },
 };
 
@@ -49,11 +53,18 @@ const Solutions = () => {
 function SolutionsPage({ industry }: { industry: IndustryId }) {
   const page = pages[industry];
   const Panel = page.panel;
-  usePageMeta(page.title, page.description, `/solutions/${industry}`);
+  const path = `/solutions/${industry}`;
+  usePageMeta(page.title, page.description, path, {
+    jsonLd: breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: page.breadcrumb, path },
+    ]),
+  });
 
   return (
     <>
       <PageIntro
+        as="p"
         title="Built for spaces"
         accent="where cooling is critical"
         description="Data halls, office floors and production areas have different rules, but the same problem: cooling that runs harder than it needs to. Choose your environment to see how Garvata adapts."

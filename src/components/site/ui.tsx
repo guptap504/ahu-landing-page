@@ -42,6 +42,8 @@ type PillLinkProps = {
   variant?: PillVariant;
   /** Internal route (react-router) */
   to?: string;
+  /** Router navigation state */
+  state?: unknown;
   /** External URL, file or same-page #anchor */
   href?: string;
   onClick?: () => void;
@@ -54,6 +56,7 @@ export function PillLink({
   children,
   variant = "primary",
   to,
+  state,
   href,
   onClick,
   external = false,
@@ -74,7 +77,7 @@ export function PillLink({
   );
   if (to) {
     return (
-      <Link to={to} className={className} onClick={onClick}>
+      <Link to={to} state={state} className={className} onClick={onClick}>
         {content}
       </Link>
     );

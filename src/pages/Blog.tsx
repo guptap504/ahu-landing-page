@@ -2,7 +2,7 @@ import PageIntro from "@/components/site/PageIntro";
 import { Container } from "@/components/site/ui";
 import { posts } from "@/content/blog";
 import { formatDate, type PostMeta } from "@/lib/posts";
-import { usePageMeta } from "@/lib/usePageMeta";
+import { breadcrumbJsonLd, usePageMeta } from "@/lib/usePageMeta";
 import { slugify } from "@/lib/slugify";
 import { ArrowRight } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -27,9 +27,15 @@ function PostMetaLine({ post, dark = false }: { post: PostMeta; dark?: boolean }
 
 const Blog = () => {
   usePageMeta(
-    "Blog",
-    "Guides and analysis on data center energy, cooling efficiency, EC fans and AI control for HVAC — from the team at Garvata Labs.",
+    "Data Center Cooling & EC Fan Guides",
+    "Engineering guides and analysis on data center cooling energy, EC fan retrofits, Schedule M pharma HVAC and AI control in India from Garvata Labs.",
     "/blog",
+    {
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ]),
+    },
   );
   const [searchParams] = useSearchParams();
   const categories = [...new Set(posts.map((post) => post.category))];
@@ -56,7 +62,7 @@ const Blog = () => {
       <PageIntro
         title="Notes on"
         accent="AI native cooling"
-        description="Guides and analysis on data center energy, cooling efficiency, EC fans and AI control — written for the people who run and pay for cooling."
+        description="Guides and analysis on data center energy, cooling efficiency, EC fans and AI control, written for the people who run and pay for cooling."
       />
 
       <section className="pb-12 sm:pb-16">

@@ -1,9 +1,9 @@
-import { contactHref, contextForPath } from "@/content/contact";
+import { contactState, contextForPath } from "@/content/contact";
 import { useLocation } from "react-router-dom";
 import { Container, PillLink } from "./ui";
 
 // Rendered by the layout above the footer on every page except /contact,
-// linking to the contact page with the current page as context.
+// linking to the contact page with the current page as context in router state.
 export default function ContactBand() {
   const { pathname } = useLocation();
   if (pathname === "/contact") return null;
@@ -19,14 +19,12 @@ export default function ContactBand() {
               <span className="text-primary">Let's talk.</span>
             </h2>
             <p className="mt-2 text-gray-600">
-              Schedule a call or send us a message — we'll show you what
+              Schedule a call or send us a message, and we'll show you what
               Garvata would change and what it would save.
             </p>
           </div>
           <div className="shrink-0">
-            <PillLink
-              to={contactHref(context)}
-            >
+            <PillLink to="/contact" state={contactState(context)}>
               Talk to us
             </PillLink>
           </div>
