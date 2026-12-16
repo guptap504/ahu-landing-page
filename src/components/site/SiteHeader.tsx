@@ -1,5 +1,4 @@
 import { contactHref, contextForPath } from "@/content/contact";
-import { track } from "@/lib/analytics";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -54,7 +53,7 @@ export default function SiteHeader() {
             to="/"
             className="flex min-h-[44px] items-center gap-2.5 text-white"
           >
-            <img src="/logo192.svg" alt="" className="h-7 w-7" />
+            <img src="/logo192.svg" alt="" width={28} height={28} className="h-7 w-7" />
             <span className="font-serif text-lg font-bold">Garvata Labs</span>
           </Link>
 
@@ -74,9 +73,6 @@ export default function SiteHeader() {
           <div className="flex items-center gap-1">
             <Link
               to={contactHref(contextForPath(pathname))}
-              onClick={() =>
-                track("cta_clicked", { cta: "contact_us", location: "nav" })
-              }
               className="hidden min-h-[48px] items-center gap-3 rounded-full bg-cyan-400 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-navy transition-colors hover:bg-cyan-300 sm:inline-flex"
             >
               Contact
@@ -132,10 +128,7 @@ export default function SiteHeader() {
           ))}
           <Link
             to={contactHref(contextForPath(pathname))}
-            onClick={() => {
-              track("cta_clicked", { cta: "contact_us", location: "drawer" });
-              close();
-            }}
+            onClick={close}
             className="mt-4 rounded-full bg-cyan-400 px-5 py-3 text-center font-semibold text-navy"
           >
             Contact us

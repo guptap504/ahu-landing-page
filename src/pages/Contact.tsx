@@ -1,3 +1,4 @@
+import { Toaster } from "sonner";
 import ContactSection from "@/components/site/ContactSection";
 import {
   contactCopy,
@@ -19,7 +20,14 @@ const Contact = () => {
     "/contact",
   );
 
-  return <ContactSection {...copy} source={context ?? "direct"} />;
+  return (
+    <>
+      <ContactSection {...copy} source={context ?? "direct"} />
+      {/* Only the contact form shows toasts, so the toaster ships with this
+          page rather than in the main bundle. */}
+      <Toaster position="bottom-center" theme="light" />
+    </>
+  );
 };
 
 export default Contact;

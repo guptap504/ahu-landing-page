@@ -1,5 +1,4 @@
 import { fanDocuments } from "@/content/catalog";
-import { track } from "@/lib/analytics";
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -57,7 +56,7 @@ export default function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5 text-white">
-              <img src="/logo192.svg" alt="" className="h-8 w-8" />
+              <img src="/logo192.svg" alt="" width={32} height={32} className="h-8 w-8" />
               <span className="font-serif text-xl font-bold">Garvata Labs</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
@@ -93,12 +92,6 @@ export default function SiteFooter() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() =>
-                          track("document_downloaded", {
-                            document: link.label,
-                            location: "footer",
-                          })
-                        }
                         className="inline-flex min-h-[36px] items-center text-sm text-slate-400 hover:text-white"
                       >
                         {link.label}

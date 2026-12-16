@@ -1,4 +1,3 @@
-import { track } from "@/lib/analytics";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -47,7 +46,6 @@ type PillLinkProps = {
   href?: string;
   onClick?: () => void;
   external?: boolean;
-  trackCta?: { cta: string; location: string };
 };
 
 // Rounded CTA with a trailing arrow chip. Renders a router Link, an anchor or
@@ -59,7 +57,6 @@ export function PillLink({
   href,
   onClick,
   external = false,
-  trackCta,
 }: PillLinkProps) {
   const styles = pillStyles[variant];
   const className = `inline-flex min-h-[48px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold transition-colors ${styles.pill}`;
@@ -75,14 +72,9 @@ export function PillLink({
       </span>
     </>
   );
-  const handleClick = () => {
-    if (trackCta) track("cta_clicked", trackCta);
-    onClick?.();
-  };
-
   if (to) {
     return (
-      <Link to={to} className={className} onClick={handleClick}>
+      <Link to={to} className={className} onClick={onClick}>
         {content}
       </Link>
     );
@@ -92,7 +84,7 @@ export function PillLink({
       <a
         href={href}
         className={className}
-        onClick={handleClick}
+        onClick={onClick}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
@@ -100,7 +92,7 @@ export function PillLink({
     );
   }
   return (
-    <button type="button" className={className} onClick={handleClick}>
+    <button type="button" className={className} onClick={onClick}>
       {content}
     </button>
   );

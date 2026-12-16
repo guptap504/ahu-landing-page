@@ -23,7 +23,6 @@ const Demo = () => {
                   variant="outline-dark"
                   href="https://demo.garvata.com"
                   external
-                  trackCta={{ cta: "open_demo", location: "demo" }}
                 >
                   Try the live demo
                 </PillLink>

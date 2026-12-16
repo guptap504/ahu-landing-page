@@ -62,7 +62,7 @@ export function HowItWorks() {
   );
 }
 
-export function RoiCallout({ location }: { location: string }) {
+export function RoiCallout() {
   return (
     <section className="py-8 sm:py-12">
       <Container>
@@ -95,7 +95,6 @@ export function RoiCallout({ location }: { location: string }) {
             </dl>
             <PillLink
               to="/calculate"
-              trackCta={{ cta: "calculate_roi", location }}
             >
               Open the ROI calculator
             </PillLink>

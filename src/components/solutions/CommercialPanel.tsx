@@ -142,7 +142,6 @@ export default function CommercialPanel() {
         actions={
           <PillLink
             to="/contact?from=commercial"
-            trackCta={{ cta: "talk_to_sales", location: "solutions_commercial" }}
           >
             Talk to sales
           </PillLink>

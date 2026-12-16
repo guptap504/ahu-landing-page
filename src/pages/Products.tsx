@@ -3,7 +3,6 @@ import ProductRow from "@/components/site/ProductRow";
 import { Container, PillLink, SectionHeading } from "@/components/site/ui";
 import { CoolingOsMark, ProductImage } from "@/components/site/visuals";
 import { fanDocuments, products, type ProductId } from "@/content/catalog";
-import { track } from "@/lib/analytics";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { CheckCircle2, FileDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -95,7 +94,6 @@ const rows: {
     actions: (
       <PillLink
         to="/solutions/data-centers"
-        trackCta={{ cta: "cooling_os", location: "products" }}
       >
         Cooling OS for data centers
       </PillLink>
@@ -114,7 +112,6 @@ const rows: {
       <>
         <PillLink
           to="/solutions/commercial"
-          trackCta={{ cta: "ahu_control", location: "products" }}
         >
           AHU solutions
         </PillLink>
@@ -232,9 +229,6 @@ const Products = () => {
                     href={doc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() =>
-                      track("document_downloaded", { document: doc.label })
-                    }
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gray-300 bg-white px-4 text-sm font-medium text-gray-900 hover:border-gray-400"
                   >
                     <FileDown className="h-4 w-4 text-primary" />

@@ -13,7 +13,7 @@ const Privacy = () => {
           Privacy Policy
         </h1>
         <p className="text-sm text-gray-500 mb-12">
-          Last updated: March 19, 2026
+          Last updated: December 16, 2026
         </p>
 
         <div className="space-y-10 text-gray-600 leading-relaxed">
@@ -50,12 +50,10 @@ const Privacy = () => {
               Information collected automatically
             </h3>
             <p>
-              We use PostHog, a product analytics platform, to understand how
-              visitors interact with our site. This includes page views, device
-              type, browser information, approximate geographic location, and
-              general usage patterns. This data helps us improve the site
-              experience. PostHog may use cookies or similar technologies for
-              this purpose.
+              We don't use analytics, advertising or tracking tools on this
+              site. Like any web host, Netlify processes technical data such as
+              your IP address and browser type in order to serve and secure the
+              site.
             </p>
           </section>
 
@@ -66,7 +64,6 @@ const Privacy = () => {
             <ul className="list-disc pl-5 space-y-2">
               <li>To respond to your inquiries submitted through our contact form</li>
               <li>To schedule and manage meetings requested through Calendly</li>
-              <li>To analyze site usage and improve our website</li>
               <li>To send follow-up communications related to your inquiry</li>
               <li>To comply with legal obligations</li>
             </ul>
@@ -84,19 +81,6 @@ const Privacy = () => {
               data:
             </p>
             <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <span className="text-gray-900 font-medium">PostHog</span> --
-                Product analytics to understand site usage. See{" "}
-                <a
-                  href="https://posthog.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-700 hover:text-cyan-900 underline"
-                >
-                  PostHog's privacy policy
-                </a>
-                .
-              </li>
               <li>
                 <span className="text-gray-900 font-medium">Calendly</span> --
                 Meeting scheduling. See{" "}
@@ -144,12 +128,10 @@ const Privacy = () => {
               Cookies
             </h2>
             <p>
-              Our site may use cookies and similar tracking technologies through
-              PostHog for analytics purposes. These help us understand how
-              visitors use the site so we can improve the experience. You can
-              control cookies through your browser settings. Disabling cookies
-              may limit our ability to analyze site usage but will not affect
-              core site functionality.
+              We don't set cookies for analytics or advertising. If you choose
+              to schedule a call, the Calendly scheduler loads and may set its
+              own cookies, as described in Calendly's privacy policy. You can
+              control cookies through your browser settings.
             </p>
           </section>
 
@@ -160,9 +142,8 @@ const Privacy = () => {
             <p>
               Contact form submissions and related communications are retained
               for as long as necessary to fulfill your request and maintain our
-              business relationship. Analytics data is retained in accordance
-              with PostHog's data retention policies. You may request deletion of
-              your personal data at any time by contacting us.
+              business relationship. You may request deletion of your personal
+              data at any time by contacting us.
             </p>
           </section>
 

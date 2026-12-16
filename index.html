@@ -37,16 +37,30 @@
     <meta name="twitter:image" content="https://garvata.com/garvata-labs-og.png" />
     <meta name="twitter:image:alt" content="Garvata Labs logo and wordmark" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" /></noscript>
-    
+    <!-- Self-hosted fonts (see src/index.css): the headline and body faces
+         start downloading with the HTML instead of after the CSS. -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/outfit-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/dm-sans-latin.woff2" crossorigin />
+    <!-- The home hero render is the page's largest paint. Start fetching it
+         with the HTML rather than after the app renders. Every route shares
+         this file, so only do it on "/". srcset and sizes must match the
+         <img> in src/pages/Index.tsx, or the browser downloads it twice. -->
+    <script>
+      if (location.pathname === "/") {
+        var hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.fetchPriority = "high";
+        hero.imageSrcset = "/products/ec-fan-520.webp 520w, /products/ec-fan-680.webp 680w, /products/ec-fan.webp 1000w";
+        hero.imageSizes = "(min-width: 1024px) 512px, (min-width: 640px) 384px, 208px";
+        document.head.appendChild(hero);
+      }
+    </script>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

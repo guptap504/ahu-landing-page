@@ -6,12 +6,12 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { Toaster } from "sonner";
 import SiteLayout from "./components/site/SiteLayout";
 import Index from "./pages/Index";
+import { afterInteraction } from "./lib/afterInteraction";
 
 // Secondary routes are split out so the landing page loads only its own code,
-// then prefetched once the browser is idle so later navigation is instant.
+// then prefetched (see usePrefetchRoutes) so later navigation is instant.
 const routeLoaders = {
   solutions: () => import("./pages/Solutions"),
   products: () => import("./pages/Products"),
@@ -36,18 +36,16 @@ const NotFound = lazy(routeLoaders.notFound);
 const InvestorDeck = lazy(() => import("./pages/InvestorDeck"));
 const ProductDeckDc = lazy(() => import("./pages/ProductDeckDc"));
 
+// Prefetch on the visitor's first interaction rather than during the initial
+// load, so the landing page's own code and images get the network first.
 function usePrefetchRoutes() {
-  useEffect(() => {
-    const prefetch = () => {
-      for (const load of Object.values(routeLoaders)) load().catch(() => {});
-    };
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(prefetch, 2000);
-    return () => clearTimeout(id);
-  }, []);
+  useEffect(
+    () =>
+      afterInteraction(() => {
+        for (const load of Object.values(routeLoaders)) load().catch(() => {});
+      }),
+    [],
+  );
 }
 
 // Start each new page at the top, or at its #section when the link has one.
@@ -126,7 +124,6 @@ const App = () => {
           </Route>
         </Routes>
       </BrowserRouter>
-      <Toaster position="bottom-center" theme="light" />
     </>
   );
 };

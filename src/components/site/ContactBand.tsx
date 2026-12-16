@@ -26,7 +26,6 @@ export default function ContactBand() {
           <div className="shrink-0">
             <PillLink
               to={contactHref(context)}
-              trackCta={{ cta: "contact_us", location: `band_${context ?? "home"}` }}
             >
               Talk to us
             </PillLink>

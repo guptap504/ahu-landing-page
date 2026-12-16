@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import ContactBand from "./ContactBand";
 import SiteFooter from "./SiteFooter";
@@ -12,6 +12,12 @@ export default function SiteLayout() {
   const { pathname } = useLocation();
   // Re-run the entry fade per page, but not when switching Solutions tabs.
   const section = pathname.split("/")[1];
+  // The first page paints without the fade, so the hero (the page's largest
+  // paint) shows the moment it renders; only later navigations fade in.
+  const firstSection = useRef(section);
+  const navigated = useRef(false);
+  if (section !== firstSection.current) navigated.current = true;
+  const animate = navigated.current;
 
   useEffect(() => {
     const handleScroll = () => setShowScrollTop(window.scrollY > 600);
@@ -30,7 +36,7 @@ export default function SiteLayout() {
       <SiteHeader />
       <main id="main-content">
         <Suspense fallback={<div className="min-h-screen" />}>
-          <div key={section} className="animate-page-in">
+          <div key={section} className={animate ? "animate-page-in" : undefined}>
             <Outlet />
           </div>
         </Suspense>

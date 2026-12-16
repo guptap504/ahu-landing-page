@@ -1,4 +1,3 @@
-import { track } from "@/lib/analytics";
 import PageIntro from "@/components/site/PageIntro";
 import { Container } from "@/components/site/ui";
 import { usePageMeta } from "@/lib/usePageMeta";
@@ -690,7 +689,6 @@ const Calculate = () => {
     setSavedProjects(nextProjects);
     setSelectedProjectId(projectToSave.id);
     setSaveMessage(`Saved "${projectToSave.name}".`);
-    track("calculator_project_saved", { ahu_count: rows.length });
   };
 
   const loadSelectedProject = () => {
@@ -1111,7 +1109,6 @@ const Calculate = () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    track("calculator_exported", { ahu_count: results.length });
   };
 
   const importFromExcel = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -1195,12 +1192,7 @@ const Calculate = () => {
       setSaveMessage(
         `Imported ${importedRows.length} AHU row(s) from "${file.name}".`
       );
-      track("calculator_imported", {
-        status: "success",
-        ahu_count: importedRows.length,
-      });
     } catch {
-      track("calculator_imported", { status: "error" });
       setSaveMessage(
         "Could not read that file. Please upload a Garvata EC fan ROI export (.xlsx)."
       );

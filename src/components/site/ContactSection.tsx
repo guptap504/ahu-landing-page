@@ -6,7 +6,7 @@ type ContactSectionProps = {
   title: string;
   accent: string;
   description: string;
-  /** Where the visitor came from; tags analytics events and the enquiry */
+  /** Where the visitor came from; tags the enquiry email */
   source: string;
 };
 
@@ -34,7 +34,6 @@ export default function ContactSection({
               <div className="mt-8 flex flex-wrap gap-3">
                 <PillLink
                   onClick={openCalendly}
-                  trackCta={{ cta: "schedule_call", location: `contact_${source}` }}
                 >
                   Schedule a call
                 </PillLink>

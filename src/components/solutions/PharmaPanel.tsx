@@ -54,7 +54,6 @@ export default function PharmaPanel() {
         actions={
           <PillLink
             to="/contact?from=pharma"
-            trackCta={{ cta: "talk_to_sales", location: "solutions_pharma" }}
           >
             Talk to us
           </PillLink>

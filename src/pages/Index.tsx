@@ -50,14 +50,12 @@ const Index = () => {
             <PillLink
               to="/contact"
               variant="light"
-              trackCta={{ cta: "talk_to_sales", location: "home_hero" }}
             >
               Talk to us
             </PillLink>
             <PillLink
               to="/calculate"
               variant="outline-dark"
-              trackCta={{ cta: "calculate_roi", location: "home_hero" }}
             >
               Calculate ROI
             </PillLink>
@@ -66,8 +64,14 @@ const Index = () => {
         visual={
           <img
             src="/products/ec-fan.webp"
+            srcSet="/products/ec-fan-520.webp 520w, /products/ec-fan-680.webp 680w, /products/ec-fan.webp 1000w"
+            sizes="(min-width: 1024px) 512px, (min-width: 640px) 384px, 208px"
             width={1000}
             height={944}
+            // The hero render is the page's largest paint: fetch it first.
+            // index.html preloads it with the same srcset and sizes.
+            // Lowercase because React 18 doesn't know the fetchPriority prop.
+            {...{ fetchpriority: "high" }}
             alt="Garvata EC plug fan"
             className="mx-auto w-full max-w-[13rem] sm:max-w-sm lg:max-w-lg"
           />
@@ -103,7 +107,7 @@ const Index = () => {
         <HowItWorks />
       </div>
 
-      <RoiCallout location="home" />
+      <RoiCallout />
     </>
   );
 };

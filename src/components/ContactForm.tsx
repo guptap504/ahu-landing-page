@@ -1,4 +1,3 @@
-import { track } from "@/lib/analytics";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail } from "lucide-react";
 import { useState } from "react";
@@ -44,17 +43,8 @@ export default function ContactForm({ source }: { source?: string }) {
 
       setIsSubmitted(true);
       reset();
-      track("contact_form_submitted", {
-        status: "success",
-        has_company: Boolean(data.company?.trim()),
-        source: source ?? null,
-      });
       toast.success("Message sent — we'll be in touch soon.");
     } catch {
-      track("contact_form_submitted", {
-        status: "error",
-        source: source ?? null,
-      });
       toast.error("Something went wrong. Please email us directly.");
     } finally {
       setIsSubmitting(false);
