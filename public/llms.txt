@@ -1,0 +1,37 @@
+# Garvata Labs
+
+> Garvata Labs makes AI native cooling for data centers, commercial IT parks and pharma manufacturing in India. It pairs AI control software with its own EC fans and edge controllers, which together cut cooling energy without letting room conditions drift.
+
+Each product below carries the same availability status shown on the website: Available now, Early access, In development or Planned.
+
+- GarvataAI AHU Control (Available now): an edge controller for each air handling unit, AI that tunes fan speed to live conditions, and a cloud dashboard. The edge controllers keep running the fans on their own if the network goes down.
+- Garvata EC Fans (Available now): direct-drive EC plug fans that deliver more airflow per watt and report their own speed, temperature, power and vibration. Up to 60% lower AHU fan energy than conventional drives, with typical payback of 18–20 months for demand-based fan control.
+- Garvata Cooling OS (Early access): supervisory control for a data center's whole cooling system. It predicts thermal risk, coordinates every CRAC and CRAH as one system, and controls fans, valves and capacity.
+- Garvata EC Motor (In development): an EC motor engineered in India to bring down the cost and lead time of EC fans.
+- Precision cooling units (Planned): CRAH, CRAC and CDU units with EC fan arrays and controls, built for Cooling OS.
+
+Contact: hello@garvata.com
+
+## Website
+
+- [Home](https://garvata.com/): what Garvata does and how the system works
+- [Data centers](https://garvata.com/solutions/data-centers): Cooling OS and EC fan retrofits for data halls
+- [Commercial IT parks](https://garvata.com/solutions/commercial): AHU control and EC fans for offices and IT parks
+- [Pharma manufacturing](https://garvata.com/solutions/pharma): saving AHU energy without risking GMP conditions
+- [Products](https://garvata.com/products): every product with its availability status, plus EC fan configuration sheets
+- [ROI calculator](https://garvata.com/calculate): per-AHU EC fan selection, energy savings and payback, with Excel export
+- [Demo](https://garvata.com/demo): walkthrough video and live demo
+- [Contact](https://garvata.com/contact): talk to the team or book a call
+
+## Guides
+
+- [AI for Data Center Cooling: How It Works and What It Saves](https://garvata.com/blog/ai-data-center-cooling)
+- [Data Center Cooling Energy in India: Where It Goes and How to Cut It](https://garvata.com/blog/data-center-cooling-energy-india)
+- [How Much Electricity Do Data Centers Use? (2026 Guide)](https://garvata.com/blog/data-center-energy-consumption)
+- [EC Fans for Indian Data Centers: CRAH Retrofits, Fan Walls and What They Save](https://garvata.com/blog/ec-fans-data-centers-india)
+- [EC Fan Retrofit for AHUs in India: Cost, Savings and Payback](https://garvata.com/blog/ec-fan-retrofit-ahu-india)
+- [EC vs AC Fans for AHUs: An Indian Buyer's Guide](https://garvata.com/blog/ec-vs-ac-fans-ahu-india)
+- [Why India's AHUs Need an Upgrade: The Business Case for EC Fans](https://garvata.com/blog/why-upgrade-ahu-fans-india)
+- [Garvata EC Fans vs Global EC Fan Brands: What Indian Buyers Should Compare](https://garvata.com/blog/garvata-ec-fans-vs-global-brands)
+- [IE2 to IE5 and ECBC: India's Efficiency Rules for HVAC Fans and Motors](https://garvata.com/blog/india-fan-motor-efficiency-rules)
+- [Pharma AHU Energy in India: How to Save Power Without Risking GMP](https://garvata.com/blog/pharma-ahu-energy-saving-india)
